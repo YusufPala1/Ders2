@@ -10,27 +10,36 @@ public class Spawner : MonoBehaviour
     [SerializeField]private float _delay;
     [SerializeField] private float _redDelay;
     private Vector3 _randomPos;
+    [Header("Positining")]
+    public float MaxX;
+    public float MinX;
+    [Header("Object Pool")]
+    public List<GameObject> greenCirclePool;
+    public List<GameObject> redCirclePool;
+
     [Header("Scripts")]
     public GameDirector gameDirector;
-    private void Start()
+    public void StartSpawners()
     {
-        //_delay = .25f; Inspectorda verilen değeri ezer!
         StartCoroutine(PointSpawner());
         StartCoroutine(RedPointSpawner());
     }
-
     IEnumerator PointSpawner()
     {
         while (true)
         {
-            if (gameDirector.timeManager.gameTime < 3) _delay = 1.75f;
-            else if (gameDirector.timeManager.gameTime >= 3 && gameDirector.timeManager.gameTime < 6) _delay = 1;
+            _delay = .7f;
+            //if (gameDirector.timeManager.gameTime < 3) _delay = 1.75f;
+            //else if (gameDirector.timeManager.gameTime >= 3 && gameDirector.timeManager.gameTime < 6) _delay = 1;
 
-            _randomPos.x = UnityEngine.Random.Range(-3.8f, 3.8f);
+            _randomPos.x = UnityEngine.Random.Range(MinX, MaxX);
             _randomPos.y = 6.1f;
             _randomPos.z = 0;
-            GameObject greenCircle = Instantiate(greenPrefab, _randomPos, Quaternion.identity);
-            
+            GameObject greenCircle = GetAvailableGreenCircle();
+            greenCircle.transform.position = _randomPos;
+            greenCircle.transform.rotation = Quaternion.identity;
+            greenCircle.SetActive(true);
+
             yield return new WaitForSeconds(_delay);
 
         }
@@ -39,13 +48,33 @@ public class Spawner : MonoBehaviour
     {
         while (true)
         {
-            _randomPos.x = UnityEngine.Random.Range(-3.8f, 3.8f);
-            _randomPos.y = 6.1f;
-            _randomPos.z = 0;
-            GameObject redCircle = Instantiate(redPrefab, _randomPos, Quaternion.identity);
-
             yield return new WaitForSeconds(_redDelay);
 
+            _randomPos.x = UnityEngine.Random.Range(MinX, MaxX);
+            _randomPos.y = 6.1f;
+            _randomPos.z = 0;
+            GameObject redCircle = GetAvailableRedCircle();
+            redCircle.transform.position = _randomPos;
+            redCircle.transform.rotation = Quaternion.identity;
+            redCircle.SetActive(true);
+
+
         }
+    }
+    GameObject GetAvailableGreenCircle()
+    {
+        for(int i = 0; i < greenCirclePool.Count; i++)
+        {
+            if (greenCirclePool[i].activeSelf ==false) return greenCirclePool[i];
+        }
+        return null;
+    }
+    GameObject GetAvailableRedCircle()
+    {
+        for (int i = 0; i < redCirclePool.Count; i++)
+        {
+            if (redCirclePool[i].activeSelf == false) return redCirclePool[i];
+        }
+        return null;
     }
 }

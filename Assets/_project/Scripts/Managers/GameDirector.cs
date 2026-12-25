@@ -1,6 +1,22 @@
+using System;
 using UnityEngine;
 
 public class GameDirector : MonoBehaviour
 {
     public TimeManager timeManager;
+    public UIManager uiManager;
+    public Spawner spawner;
+    public Player player;
+    private void Start()
+    {
+        player.gameObject.SetActive(false);
+        uiManager.GameStarted();
+    }
+
+    public void LevelStarted()
+    {
+        player.gameObject.SetActive(true);
+        spawner.StartSpawners();
+        uiManager.LevelStarted();
+    }
 }

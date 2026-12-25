@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 7000490435632145230}
   - component: {fileID: 476231549026551125}
   - component: {fileID: 4799159890174510256}
+  - component: {fileID: -8212723137584693249}
   m_Layer: 0
-  m_Name: GreenCircle 1
+  m_Name: RedCircle
   m_TagString: RedCircle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -157,3 +158,16 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &-8212723137584693249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3028288525384388098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25fcda8f10a970a4dbccc7d0cab5dab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Circle
+  pointAmount: -4
