@@ -13,7 +13,7 @@ public class GameDirector : MonoBehaviour
         uiManager.GameStarted();
     }
 
-    public void LevelStarted()
+    public void RestartLevel()
     {
         player.gameObject.SetActive(true);
         spawner.StartSpawners();

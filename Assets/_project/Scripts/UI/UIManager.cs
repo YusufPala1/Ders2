@@ -32,6 +32,6 @@ public class UIManager : MonoBehaviour
 
     public void PlayButtonPressed()
     {
-        gameManager.LevelStarted();
+        gameManager.RestartLevel();
     }
 }

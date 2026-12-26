@@ -28,7 +28,6 @@ public class Spawner : MonoBehaviour
     {
         while (true)
         {
-            _delay = .7f;
             //if (gameDirector.timeManager.gameTime < 3) _delay = 1.75f;
             //else if (gameDirector.timeManager.gameTime >= 3 && gameDirector.timeManager.gameTime < 6) _delay = 1;
 

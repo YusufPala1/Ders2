@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -6,12 +7,16 @@ public class Player : MonoBehaviour
     private Vector3 _playerPos;
     [SerializeField] private float _speed;
     [Header("Combo")]
+    public float comboTimerInitVal = 2.5f;
+    private float comboTimer;
     private int _afterComboCounter;
+    public bool isComboActive = false;
     [Header("Scripts")]
     public GameDirector gameManager;
 
     private void OnEnable()
     {
+        comboTimer = 0;
         _point = 0;
         _afterComboCounter = 0;
         gameObject.transform.position = new Vector3(0, -3.5f, 0);  
@@ -19,8 +24,10 @@ public class Player : MonoBehaviour
     private void Update()
     {
         UpdatePlayerPosition();
-
+        if (_afterComboCounter !=0) ComboTimer();
+        if (_afterComboCounter >= 2) gameManager.uiManager.comboUI.UpdateCTSlider(comboTimer,_afterComboCounter);
     }
+
     
     private void UpdatePlayerPosition()
     {
@@ -41,20 +48,47 @@ public class Player : MonoBehaviour
         int over = _afterComboCounter / 6;
         _point += DefaultAmount + over;
         PointUI.OnPointChanged?.Invoke(_point);
-
-
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if(collision.gameObject.TryGetComponent<Circle>(out Circle circle))
         {
-            if (circle.CompareTag("GreenCircle")) _afterComboCounter++;
-            else _afterComboCounter = 0;
+            if (circle.CompareTag("GreenCircle"))
+            {
+                _afterComboCounter++;
+                ResetComboTimer(comboTimerInitVal);
+                if (_afterComboCounter >= 2) isComboActive = true;
+                else isComboActive = false;
+            }
+            else
+            {
+                
+                _afterComboCounter = 0;
+                comboTimer = .0f;
+            }
+            
             ComboUI.OnComboChanged?.Invoke(_afterComboCounter);
 
+            if (_afterComboCounter < 2) isComboActive = false;
             CalculatePoint(circle.pointAmount);
             collision.gameObject.SetActive(false);
         }
+    }
+    private void ComboTimer()
+    {
+        comboTimer -= Time.deltaTime;
+        if(comboTimer <= 0)
+        { 
+            comboTimer = 0;
+            _afterComboCounter = 0;
+            ComboUI.OnComboChanged?.Invoke( _afterComboCounter);
+            isComboActive = false;
+
+        }
+    }
+    private void ResetComboTimer(float timer)
+    {
+        comboTimer = timer;
     }
     
 }
