@@ -8,6 +8,7 @@ TagManager:
   - YellowCircle
   - Floor
   - RedCircle
+  - 2xBuff
   layers:
   - Default
   - TransparentFX

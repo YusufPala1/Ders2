@@ -27,8 +27,6 @@ public class Player : MonoBehaviour
         if (_afterComboCounter !=0) ComboTimer();
         if (_afterComboCounter >= 2) gameManager.uiManager.comboUI.UpdateCTSlider(comboTimer,_afterComboCounter);
     }
-
-    
     private void UpdatePlayerPosition()
     {
         _playerPos = transform.position;
@@ -46,7 +44,12 @@ public class Player : MonoBehaviour
     private void CalculatePoint(int DefaultAmount)
     {
         int over = _afterComboCounter / 6;
-        _point += DefaultAmount + over;
+        int multiplier = gameManager.buffManager.isBuffActive(buffType.DoublePoint) ? 2 : 1;
+        if (DefaultAmount > 0)
+        {
+            _point += (DefaultAmount + over) * multiplier;
+        }
+        else _point += (DefaultAmount + over);
         PointUI.OnPointChanged?.Invoke(_point);
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -60,18 +63,26 @@ public class Player : MonoBehaviour
                 if (_afterComboCounter >= 2) isComboActive = true;
                 else isComboActive = false;
             }
-            else
+            if(circle.CompareTag("RedCircle"))
             {
                 
                 _afterComboCounter = 0;
                 comboTimer = .0f;
             }
             
+            
             ComboUI.OnComboChanged?.Invoke(_afterComboCounter);
 
             if (_afterComboCounter < 2) isComboActive = false;
             CalculatePoint(circle.pointAmount);
             collision.gameObject.SetActive(false);
+        }
+        if (collision.gameObject.TryGetComponent<Buff>(out Buff buff)){
+            if (buff.CompareTag("2xBuff"))
+            {
+                gameManager.buffManager.ActivateBuff(buff.buffType, buff.duration);
+                buff.gameObject.SetActive(false);
+            }
         }
     }
     private void ComboTimer()

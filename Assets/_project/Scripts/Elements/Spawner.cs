@@ -4,9 +4,7 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    
-    public GameObject greenPrefab;
-    public GameObject redPrefab;
+
     [SerializeField]private float _delay;
     [SerializeField] private float _redDelay;
     private Vector3 _randomPos;
@@ -16,6 +14,7 @@ public class Spawner : MonoBehaviour
     [Header("Object Pool")]
     public List<GameObject> greenCirclePool;
     public List<GameObject> redCirclePool;
+    public List<GameObject> _2xBuffPool;
 
     [Header("Scripts")]
     public GameDirector gameDirector;
@@ -23,6 +22,7 @@ public class Spawner : MonoBehaviour
     {
         StartCoroutine(PointSpawner());
         StartCoroutine(RedPointSpawner());
+        StartCoroutine(_2xBufPointSpawner());
     }
     IEnumerator PointSpawner()
     {
@@ -60,6 +60,22 @@ public class Spawner : MonoBehaviour
 
         }
     }
+    IEnumerator _2xBufPointSpawner()
+    {
+        while (true)
+        {
+            float randomDelay = UnityEngine.Random.Range(5f, 15f);
+            yield return new WaitForSeconds(randomDelay);
+
+            _randomPos.x = UnityEngine.Random.Range(MinX, MaxX);
+            _randomPos.y = 6.1f;
+            _randomPos.z = 0;
+            GameObject _2xBuff = GetAvailable2xBuffCircle();
+            _2xBuff.transform.position = _randomPos;
+            _2xBuff.transform.rotation = Quaternion.identity;
+            _2xBuff.SetActive(true);
+        }
+    }
     GameObject GetAvailableGreenCircle()
     {
         for(int i = 0; i < greenCirclePool.Count; i++)
@@ -73,6 +89,14 @@ public class Spawner : MonoBehaviour
         for (int i = 0; i < redCirclePool.Count; i++)
         {
             if (redCirclePool[i].activeSelf == false) return redCirclePool[i];
+        }
+        return null;
+    }
+    GameObject GetAvailable2xBuffCircle()
+    {
+        for (int i = 0; i < _2xBuffPool.Count; i++)
+        {
+            if (_2xBuffPool[i].activeSelf == false) return _2xBuffPool[i];
         }
         return null;
     }

@@ -5,6 +5,7 @@ public class GameDirector : MonoBehaviour
 {
     public TimeManager timeManager;
     public UIManager uiManager;
+    public BuffManager buffManager;
     public Spawner spawner;
     public Player player;
     private void Start()
